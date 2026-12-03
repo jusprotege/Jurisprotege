@@ -1,8 +1,9 @@
 #!/usr/bin/env python3
 """JurisProtege — coleta diária de notícias (somente fontes oficiais).
 
-Fontes: Agência Câmara (RSS oficial) e Agência Senado (RSS oficial e páginas de
-tema "Violência", "Feminicídio" e "Direitos da Mulher").
+Fontes: portais jurídicos (Conjur, STJ, STF — RSS) e, complementarmente, Agência
+Câmara e Agência Senado (RSS e páginas de tema "Violência", "Feminicídio" e
+"Direitos da Mulher").
 Regras: grava apenas título, data, fonte e link originais; não reescreve nem
 resume conteúdo; não inventa dados. Em falha de uma fonte, preserva o que já havia.
 """
@@ -36,6 +37,51 @@ def get(url):
     r = requests.get(url, headers=UA, timeout=30)
     r.raise_for_status()
     return r
+
+
+MESES_PT = {"jan":1,"fev":2,"mar":3,"abr":4,"mai":5,"jun":6,"jul":7,"ago":8,"set":9,"out":10,"nov":11,"dez":12}
+MESES_EN = {"jan":1,"feb":2,"mar":3,"apr":4,"may":5,"jun":6,"jul":7,"aug":8,"sep":9,"oct":10,"nov":11,"dec":12}
+
+
+def parse_data(txt):
+    """Aceita RFC 822 e o formato do STJ ('Qua, dez 2 2026 21:18:00'). Retorna ISO (AAAA-MM-DD) ou None."""
+    if not txt:
+        return None
+    try:
+        return parsedate_to_datetime(txt).astimezone(TZ).date().isoformat()
+    except Exception:
+        pass
+    m = re.search(r"([A-Za-zç]{3})\w*\s+(\d{1,2})\s+(\d{4})", txt)
+    if m:
+        mes = MESES_PT.get(m.group(1).lower()) or MESES_EN.get(m.group(1).lower())
+        if mes:
+            return f"{int(m.group(3)):04d}-{mes:02d}-{int(m.group(2)):02d}"
+    return None
+
+
+def feed_generico(url, fonte, exigir_tema=True):
+    d = feedparser.parse(get(url).content)
+    itens = []
+    for e in d.entries:
+        if exigir_tema and not relevante(e.get("title", "") + " " + e.get("summary", "")):
+            continue
+        data = parse_data(e.get("published") or e.get("updated"))
+        if not data:
+            continue
+        itens.append({"titulo": html.unescape(e.title).strip(), "url": e.link, "fonte": fonte, "data": data})
+    return itens
+
+
+def coletar_conjur():
+    return feed_generico("https://conjur.com.br/feed/", "Conjur")
+
+
+def coletar_stj():
+    return feed_generico("https://res.stj.jus.br/hrestp-c-portalp/RSS.xml", "STJ")
+
+
+def coletar_stf():
+    return feed_generico("https://noticias.stf.jus.br/feed/", "STF")
 
 
 def coletar_camara():
@@ -83,7 +129,8 @@ def main():
     except Exception:
         antigo = []
     novos, falhas = [], []
-    for nome, fn in (("Câmara RSS", coletar_camara), ("Senado RSS", coletar_senado_rss),
+    for nome, fn in (("Conjur", coletar_conjur), ("STJ", coletar_stj), ("STF", coletar_stf),
+                     ("Câmara RSS", coletar_camara), ("Senado RSS", coletar_senado_rss),
                      ("Senado temas", coletar_senado_temas)):
         try:
             novos += fn()
@@ -97,7 +144,7 @@ def main():
     itens = sorted(por_url.values(), key=lambda x: x["data"], reverse=True)[:MAX_ITENS]
     agora = datetime.now(TZ)
     saida = {"atualizado": agora.strftime("%d/%m/%Y %H:%M"), "atualizado_iso": agora.isoformat(),
-             "fontes": ["Agência Câmara", "Agência Senado"], "falhas": falhas,
+             "fontes": ["Conjur", "STJ", "STF", "Agência Câmara", "Agência Senado"], "falhas": falhas,
              "total": len(itens), "items": itens}
     if not novos and falhas and not antigo:
         print("Nenhuma fonte respondeu:", falhas); sys.exit(1)
