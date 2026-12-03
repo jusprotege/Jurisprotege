@@ -1,0 +1,268 @@
+{
+ "fonte": "BI/TJAP — Litigiosidade (PJe e Tucujuris)",
+ "url": "https://www.tjap.jus.br/internet/BI/index.html?BI=litigiosidade",
+ "atualizadoEm": "02/12/2026 04:07",
+ "coletadoEm": "03/12/2026",
+ "ano": 2026,
+ "classesPendentes": "1268, 12423, 15170, 15171 e 15309",
+ "classesFluxo": "1268, 12423, 15170 e 15171",
+ "meses": [
+  {
+   "m": "Jan",
+   "novos": 375,
+   "baixados": 229,
+   "pendentes": 1592,
+   "suspensos": 2269,
+   "tramite": 3861
+  },
+  {
+   "m": "Fev",
+   "novos": 340,
+   "baixados": 319,
+   "pendentes": 1668,
+   "suspensos": 2203,
+   "tramite": 3871
+  },
+  {
+   "m": "Mar",
+   "novos": 362,
+   "baixados": 289,
+   "pendentes": 1754,
+   "suspensos": 2182,
+   "tramite": 3936
+  },
+  {
+   "m": "Abr",
+   "novos": 375,
+   "baixados": 427,
+   "pendentes": 1723,
+   "suspensos": 2161,
+   "tramite": 3884
+  },
+  {
+   "m": "Mai",
+   "novos": 369,
+   "baixados": 523,
+   "pendentes": 1449,
+   "suspensos": 2285,
+   "tramite": 3734
+  },
+  {
+   "m": "Jun",
+   "novos": 349,
+   "baixados": 370,
+   "pendentes": 1491,
+   "suspensos": 2224,
+   "tramite": 3715
+  },
+  {
+   "m": "Jul",
+   "novos": 357,
+   "baixados": 583,
+   "pendentes": 1444,
+   "suspensos": 2056,
+   "tramite": 3500
+  },
+  {
+   "m": "Ago",
+   "novos": 453,
+   "baixados": 430,
+   "pendentes": 1570,
+   "suspensos": 1952,
+   "tramite": 3522
+  },
+  {
+   "m": "Set",
+   "novos": 452,
+   "baixados": 509,
+   "pendentes": 1660,
+   "suspensos": 1808,
+   "tramite": 3468
+  },
+  {
+   "m": "Out",
+   "novos": 505,
+   "baixados": 321,
+   "pendentes": 1660,
+   "suspensos": 1992,
+   "tramite": 3652
+  },
+  {
+   "m": "Nov",
+   "novos": 459,
+   "baixados": 322,
+   "pendentes": 1797,
+   "suspensos": 1988,
+   "tramite": 3785
+  },
+  {
+   "m": "Dez",
+   "novos": 13,
+   "baixados": 24,
+   "pendentes": null,
+   "parcial": true,
+   "suspensos": null,
+   "tramite": null
+  }
+ ],
+ "totais": {
+  "novos": 4409,
+  "baixados": 4346,
+  "pendentes": 1797,
+  "mesPendentes": "nov/2026",
+  "suspensos": 1988,
+  "tramite": 3785
+ },
+ "porClasse": [
+  {
+   "classe": "1268",
+   "novos": 4365,
+   "baixados": 4337,
+   "pendentes": 1752,
+   "suspensos": 1972
+  },
+  {
+   "classe": "15170",
+   "novos": 18,
+   "baixados": 1,
+   "pendentes": 20,
+   "suspensos": null
+  },
+  {
+   "classe": "15309",
+   "novos": null,
+   "baixados": null,
+   "pendentes": 11,
+   "suspensos": null
+  },
+  {
+   "classe": "12423",
+   "novos": 17,
+   "baixados": 7,
+   "pendentes": 9,
+   "suspensos": 10
+  },
+  {
+   "classe": "15171",
+   "novos": 9,
+   "baixados": 1,
+   "pendentes": 5,
+   "suspensos": 6
+  }
+ ],
+ "unidades": {
+  "novos": [
+   [
+    "Gabinete 01 da Central de Violência Doméstica",
+    1298
+   ],
+   [
+    "Gabinete 02 da Central de Violência Doméstica",
+    1297
+   ],
+   [
+    "Juizado Especial Criminal",
+    711
+   ],
+   [
+    "Vara Única de Ferreira Gomes",
+    127
+   ],
+   [
+    "Vara Única de Mazagão",
+    119
+   ],
+   [
+    "2ª Vara da Comarca de Oiapoque",
+    118
+   ],
+   [
+    "Vara Única de Porto Grande",
+    113
+   ],
+   [
+    "1ª Vara da Comarca de Oiapoque",
+    92
+   ]
+  ],
+  "baixados": [
+   [
+    "Gabinete 02 da Central de Violência Doméstica",
+    1489
+   ],
+   [
+    "Gabinete 01 da Central de Violência Doméstica",
+    1386
+   ],
+   [
+    "Juizado Especial Criminal",
+    616
+   ],
+   [
+    "Vara Única de Mazagão",
+    111
+   ],
+   [
+    "Vara Única de Porto Grande",
+    98
+   ],
+   [
+    "2ª Vara da Comarca de Oiapoque",
+    89
+   ],
+   [
+    "Vara Única de Ferreira Gomes",
+    75
+   ]
+  ],
+  "pendentes": [
+   [
+    "Gabinete 02 da Central de Violência Doméstica",
+    767
+   ],
+   [
+    "Gabinete 01 da Central de Violência Doméstica",
+    366
+   ],
+   [
+    "Juizado Especial Criminal",
+    299
+   ],
+   [
+    "Vara Única de Ferreira Gomes",
+    74
+   ],
+   [
+    "Vara Única de Calçoene",
+    46
+   ],
+   [
+    "Vara Única de Tartarugalzinho",
+    37
+   ],
+   [
+    "1ª Vara da Comarca de Oiapoque",
+    30
+   ]
+  ],
+  "suspensos": [
+   [
+    "Gabinete 02 da Central de Violência Doméstica",
+    583
+   ],
+   [
+    "Gabinete 01 da Central de Violência Doméstica",
+    544
+   ],
+   [
+    "Juizado Especial Criminal",
+    258
+   ],
+   [
+    "Vara Única de Porto Grande",
+    82
+   ]
+  ]
+ },
+ "classesSuspensos": "1268, 12423 e 15171"
+}
