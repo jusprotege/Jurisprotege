@@ -84,6 +84,10 @@ def coletar_stf():
     return feed_generico("https://noticias.stf.jus.br/feed/", "STF")
 
 
+def coletar_cnj():
+    return feed_generico("https://www.cnj.jus.br/feed/", "CNJ")
+
+
 def coletar_camara():
     d = feedparser.parse(get("https://www.camara.leg.br/noticias/rss/ultimas-noticias").content)
     itens = []
@@ -129,7 +133,7 @@ def main():
     except Exception:
         antigo = []
     novos, falhas = [], []
-    for nome, fn in (("Conjur", coletar_conjur), ("STJ", coletar_stj), ("STF", coletar_stf),
+    for nome, fn in (("Conjur", coletar_conjur), ("STJ", coletar_stj), ("STF", coletar_stf), ("CNJ", coletar_cnj),
                      ("Câmara RSS", coletar_camara), ("Senado RSS", coletar_senado_rss),
                      ("Senado temas", coletar_senado_temas)):
         try:
@@ -144,7 +148,7 @@ def main():
     itens = sorted(por_url.values(), key=lambda x: x["data"], reverse=True)[:MAX_ITENS]
     agora = datetime.now(TZ)
     saida = {"atualizado": agora.strftime("%d/%m/%Y %H:%M"), "atualizado_iso": agora.isoformat(),
-             "fontes": ["Conjur", "STJ", "STF", "Agência Câmara", "Agência Senado"], "falhas": falhas,
+             "fontes": ["Conjur", "STJ", "STF", "CNJ", "Agência Câmara", "Agência Senado"], "falhas": falhas,
              "total": len(itens), "items": itens}
     if not novos and falhas and not antigo:
         print("Nenhuma fonte respondeu:", falhas); sys.exit(1)
