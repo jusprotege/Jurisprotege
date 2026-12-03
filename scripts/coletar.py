@@ -1,283 +1,108 @@
 #!/usr/bin/env python3
-"""
-JurisProtege — Script de coleta automática diária
-Coleta notícias de violência doméstica e verifica legislação no Planalto
-"""
+"""JurisProtege — coleta diária de notícias (somente fontes oficiais).
 
-import json
-import re
-import time
-import feedparser
-import requests
-from datetime import datetime
+Fontes: Agência Câmara (RSS oficial) e Agência Senado (RSS oficial e páginas de
+tema "Violência", "Feminicídio" e "Direitos da Mulher").
+Regras: grava apenas título, data, fonte e link originais; não reescreve nem
+resume conteúdo; não inventa dados. Em falha de uma fonte, preserva o que já havia.
+"""
+import json, re, sys, html
+from datetime import datetime, timezone, timedelta
+from email.utils import parsedate_to_datetime
+from urllib.parse import quote, urljoin
+import requests, feedparser
 from bs4 import BeautifulSoup
 
-# ─────────────────────────────────────────────
-# CONFIGURAÇÕES
-# ─────────────────────────────────────────────
-
-PALAVRAS_CHAVE = [
-    "violência doméstica",
-    "violencia domestica",
-    "maria da penha",
-    "feminicídio",
-    "feminicidio",
-    "medida protetiva",
-    "violência familiar",
-    "violencia familiar",
-    "lei 11.340",
-    "lei 11340",
-    "vítima mulher",
-    "agressão doméstica",
-    "agressao domestica",
-    "stalking",
-    "perseguição doméstica",
-    "proteção à mulher",
-    "proteção a mulher",
-    "violência contra a mulher",
-    "violencia contra a mulher",
-    "central da mulher",
-    "delegacia da mulher",
+UA = {"User-Agent": "JurisProtege/1.0 (+https://jurisprotege.netlify.app)"}
+TZ = timezone(timedelta(hours=-3))
+MAX_ITENS = 60
+JANELA_DIAS = 120
+PALAVRAS = [
+    "violência doméstica", "violencia domestica", "maria da penha", "11.340",
+    "feminicídio", "feminicidio", "medida protetiva", "medidas protetivas",
+    "violência contra a mulher", "violência contra mulher", "violência familiar",
+    "violência de gênero", "violência psicológica", "agressor", "stalking",
+    "perseguição", "estatuto da vítima",
 ]
-
-# Feeds RSS de sites jurídicos
-FEEDS = {
-    "Conjur": {
-        "url": "https://www.conjur.com.br/rss.xml",
-        "icon": "⚖️",
-        "cor": "#c0392b",
-    },
-    "Migalhas": {
-        "url": "https://www.migalhas.com.br/rss/quentes",
-        "icon": "🔥",
-        "cor": "#e67e22",
-    },
-    "IBDFAM": {
-        "url": "https://ibdfam.org.br/rss/noticias",
-        "icon": "👨‍👩‍👧",
-        "cor": "#8e44ad",
-    },
-    "STJ Notícias": {
-        "url": "https://www.stj.jus.br/sites/portalp/Paginas/Comunicacao/Noticias/rss.aspx",
-        "icon": "🏛️",
-        "cor": "#2c3e50",
-    },
-    "STF Notícias": {
-        "url": "https://portal.stf.jus.br/rss/noticia.asp",
-        "icon": "🏛️",
-        "cor": "#1a5276",
-    },
-}
-
-# Legislação principal a verificar no Planalto
-LEGISLACAO = [
-    {
-        "numero": "11.340/2006",
-        "nome": "Lei Maria da Penha",
-        "descricao": "Mecanismos para coibir a violência doméstica e familiar contra a mulher",
-        "url": "https://www.planalto.gov.br/ccivil_03/_ato2004-2006/2006/lei/l11340.htm",
-        "categoria": "Lei Federal",
-    },
-    {
-        "numero": "13.104/2015",
-        "nome": "Feminicídio",
-        "descricao": "Qualificadora do homicídio doloso — razões de condição de sexo feminino",
-        "url": "https://www.planalto.gov.br/ccivil_03/_ato2015-2018/2015/lei/l13104.htm",
-        "categoria": "Lei Federal",
-    },
-    {
-        "numero": "13.641/2018",
-        "nome": "Crime de Descumprimento",
-        "descricao": "Criminaliza o descumprimento de medida protetiva de urgência",
-        "url": "https://www.planalto.gov.br/ccivil_03/_ato2015-2018/2018/lei/l13641.htm",
-        "categoria": "Lei Federal",
-    },
-    {
-        "numero": "14.188/2021",
-        "nome": "Sinal Vermelho",
-        "descricao": "Violência psicológica como crime autônomo; Programa Sinal Vermelho",
-        "url": "https://www.planalto.gov.br/ccivil_03/_ato2019-2022/2021/lei/l14188.htm",
-        "categoria": "Lei Federal",
-    },
-    {
-        "numero": "13.827/2019",
-        "nome": "Medidas Protetivas de Urgência",
-        "descricao": "Autoriza delegados e policiais a aplicarem medidas protetivas em situação de risco imediato",
-        "url": "https://www.planalto.gov.br/ccivil_03/_ato2019-2022/2019/lei/l13827.htm",
-        "categoria": "Lei Federal",
-    },
-    {
-        "numero": "13.772/2018",
-        "nome": "Violação de Privacidade",
-        "descricao": "Criminaliza registro não autorizado de intimidade sexual; violação de privacidade",
-        "url": "https://www.planalto.gov.br/ccivil_03/_ato2015-2018/2018/lei/l13772.htm",
-        "categoria": "Lei Federal",
-    },
-    {
-        "numero": "14.132/2021",
-        "nome": "Stalking / Perseguição",
-        "descricao": "Criminaliza a perseguição — art. 147-A do Código Penal",
-        "url": "https://www.planalto.gov.br/ccivil_03/_ato2019-2022/2021/lei/l14132.htm",
-        "categoria": "Lei Federal",
-    },
-]
+SENADO_TEMAS = ["Violência", "Feminicídio", "Direitos da Mulher"]
 
 
-# ─────────────────────────────────────────────
-# FUNÇÕES
-# ─────────────────────────────────────────────
-
-def texto_contem_palavras(texto: str) -> bool:
-    """Verifica se o texto contém alguma palavra-chave relevante."""
-    texto_lower = texto.lower()
-    return any(p in texto_lower for p in PALAVRAS_CHAVE)
+def relevante(texto):
+    t = (texto or "").lower()
+    return any(p in t for p in PALAVRAS)
 
 
-def limpar_html(texto: str) -> str:
-    """Remove tags HTML de um texto."""
-    return BeautifulSoup(texto, "html.parser").get_text(separator=" ").strip()
+def get(url):
+    r = requests.get(url, headers=UA, timeout=30)
+    r.raise_for_status()
+    return r
 
 
-def coletar_noticias() -> list:
-    """Coleta notícias de todos os feeds RSS e filtra as relevantes."""
-    noticias = []
-    headers = {"User-Agent": "JurisProtege-Bot/1.0 (jurisprudencia violencia domestica)"}
-
-    for fonte, config in FEEDS.items():
-        print(f"  📡 Coletando {fonte}...")
-        try:
-            resp = requests.get(config["url"], headers=headers, timeout=15)
-            feed = feedparser.parse(resp.text)
-
-            for entry in feed.entries[:50]:
-                titulo = entry.get("title", "")
-                resumo = limpar_html(entry.get("summary", entry.get("description", "")))
-                link = entry.get("link", "")
-                data_raw = entry.get("published", entry.get("updated", ""))
-
-                # Filtra por palavras-chave
-                if not texto_contem_palavras(titulo + " " + resumo):
-                    continue
-
-                # Formata data
-                try:
-                    data_struct = entry.get("published_parsed") or entry.get("updated_parsed")
-                    if data_struct:
-                        data_fmt = datetime(*data_struct[:6]).strftime("%d/%m/%Y")
-                    else:
-                        data_fmt = data_raw[:10] if data_raw else ""
-                except Exception:
-                    data_fmt = ""
-
-                noticias.append({
-                    "titulo": titulo,
-                    "resumo": resumo[:400] + ("..." if len(resumo) > 400 else ""),
-                    "link": link,
-                    "data": data_fmt,
-                    "data_raw": data_raw,
-                    "fonte": fonte,
-                    "icon": config["icon"],
-                    "cor": config["cor"],
-                })
-
-            time.sleep(1)  # Respeita o servidor
-
-        except Exception as e:
-            print(f"    ⚠️  Erro ao coletar {fonte}: {e}")
-
-    # Ordena por data mais recente (aproximado)
-    noticias.sort(key=lambda x: x.get("data_raw", ""), reverse=True)
-
-    print(f"  ✅ {len(noticias)} notícias relevantes encontradas")
-    return noticias[:30]  # Máximo 30 notícias
+def coletar_camara():
+    d = feedparser.parse(get("https://www.camara.leg.br/noticias/rss/ultimas-noticias").content)
+    itens = []
+    for e in d.entries:
+        if not relevante(e.get("title", "") + " " + e.get("summary", "")):
+            continue
+        dt = parsedate_to_datetime(e.published).astimezone(TZ) if e.get("published") else None
+        itens.append({"titulo": html.unescape(e.title).strip(), "url": e.link,
+                      "fonte": "Agência Câmara", "data": dt.date().isoformat() if dt else None})
+    return itens
 
 
-def verificar_legislacao() -> list:
-    """Verifica se a legislação no Planalto está acessível e extrai última alteração."""
-    headers = {"User-Agent": "JurisProtege-Bot/1.0"}
-    leis_verificadas = []
-
-    for lei in LEGISLACAO:
-        print(f"  📋 Verificando Lei {lei['numero']}...")
-        lei_resultado = lei.copy()
-        lei_resultado["verificado_em"] = datetime.now().strftime("%d/%m/%Y")
-
-        try:
-            resp = requests.get(lei["url"], headers=headers, timeout=15)
-
-            if resp.status_code == 200:
-                soup = BeautifulSoup(resp.text, "html.parser")
-                texto_pagina = soup.get_text()
-
-                # Tenta encontrar data de última alteração
-                match = re.search(
-                    r"(Alterada?|Atualizada?|Redação dada|incluída?)\s+pela?\s+Lei[^\d]*(\d{2,3}\.\d{3}[^\d,\.]+[\d]{4})",
-                    texto_pagina,
-                    re.IGNORECASE,
-                )
-                if match:
-                    lei_resultado["ultima_alteracao"] = match.group(0)[:120]
-                else:
-                    lei_resultado["ultima_alteracao"] = None
-
-                lei_resultado["status"] = "online"
-                lei_resultado["status_texto"] = "✅ Disponível no Planalto"
-            else:
-                lei_resultado["status"] = "erro"
-                lei_resultado["status_texto"] = f"⚠️ HTTP {resp.status_code}"
-
-        except Exception as e:
-            lei_resultado["status"] = "erro"
-            lei_resultado["status_texto"] = "⚠️ Não foi possível verificar"
-            print(f"    Erro: {e}")
-
-        leis_verificadas.append(lei_resultado)
-        time.sleep(1)
-
-    return leis_verificadas
+def coletar_senado_rss():
+    d = feedparser.parse(get("https://www12.senado.leg.br/noticias/rss.xml").content)
+    itens = []
+    for e in d.entries:
+        if not relevante(e.get("title", "") + " " + e.get("summary", "")):
+            continue
+        dt = parsedate_to_datetime(e.published).astimezone(TZ) if e.get("published") else None
+        itens.append({"titulo": html.unescape(e.title).strip(), "url": e.link,
+                      "fonte": "Agência Senado", "data": dt.date().isoformat() if dt else None})
+    return itens
 
 
-# ─────────────────────────────────────────────
-# EXECUÇÃO PRINCIPAL
-# ─────────────────────────────────────────────
+def coletar_senado_temas():
+    itens = []
+    for tema in SENADO_TEMAS:
+        base = "https://www12.senado.leg.br/noticias/tags/" + quote(tema)
+        soup = BeautifulSoup(get(base).text, "html.parser")
+        for a in soup.find_all("a", href=True):
+            m = re.search(r"/noticias/materias/(\d{4})/(\d{2})/(\d{2})/", a["href"])
+            titulo = a.get_text(" ", strip=True)
+            if not m or len(titulo) < 15:
+                continue
+            itens.append({"titulo": titulo, "url": urljoin(base, a["href"]),
+                          "fonte": "Agência Senado", "data": "-".join(m.groups())})
+    return itens
+
 
 def main():
-    agora = datetime.now()
-    print(f"\n🚀 JurisProtege — Atualização {agora.strftime('%d/%m/%Y %H:%M')}")
-    print("=" * 50)
-
-    # Coleta notícias
-    print("\n📰 Coletando notícias...")
-    noticias = coletar_noticias()
-
-    # Verifica legislação
-    print("\n📋 Verificando legislação no Planalto...")
-    leis = verificar_legislacao()
-
-    # Salva noticias.json
-    dados_noticias = {
-        "atualizado": agora.strftime("%d/%m/%Y às %H:%M"),
-        "atualizado_iso": agora.isoformat(),
-        "total": len(noticias),
-        "items": noticias,
-    }
-    with open("data/noticias.json", "w", encoding="utf-8") as f:
-        json.dump(dados_noticias, f, ensure_ascii=False, indent=2)
-    print(f"\n💾 data/noticias.json salvo ({len(noticias)} itens)")
-
-    # Salva legislacao.json
-    dados_legislacao = {
-        "atualizado": agora.strftime("%d/%m/%Y às %H:%M"),
-        "atualizado_iso": agora.isoformat(),
-        "total": len(leis),
-        "leis": leis,
-    }
-    with open("data/legislacao.json", "w", encoding="utf-8") as f:
-        json.dump(dados_legislacao, f, ensure_ascii=False, indent=2)
-    print(f"💾 data/legislacao.json salvo ({len(leis)} leis)")
-
-    print("\n✅ Atualização concluída com sucesso!")
-    print("=" * 50)
+    try:
+        antigo = json.load(open("data/noticias.json", encoding="utf-8")).get("items", [])
+    except Exception:
+        antigo = []
+    novos, falhas = [], []
+    for nome, fn in (("Câmara RSS", coletar_camara), ("Senado RSS", coletar_senado_rss),
+                     ("Senado temas", coletar_senado_temas)):
+        try:
+            novos += fn()
+        except Exception as ex:
+            falhas.append(f"{nome}: {ex}")
+    limite = (datetime.now(TZ) - timedelta(days=JANELA_DIAS)).date().isoformat()
+    por_url = {}
+    for it in antigo + novos:
+        if it.get("url") and it.get("data") and it["data"] >= limite:
+            por_url[it["url"].split("?")[0]] = it
+    itens = sorted(por_url.values(), key=lambda x: x["data"], reverse=True)[:MAX_ITENS]
+    agora = datetime.now(TZ)
+    saida = {"atualizado": agora.strftime("%d/%m/%Y %H:%M"), "atualizado_iso": agora.isoformat(),
+             "fontes": ["Agência Câmara", "Agência Senado"], "falhas": falhas,
+             "total": len(itens), "items": itens}
+    if not novos and falhas and not antigo:
+        print("Nenhuma fonte respondeu:", falhas); sys.exit(1)
+    json.dump(saida, open("data/noticias.json", "w", encoding="utf-8"), ensure_ascii=False, indent=1)
+    print(f"{len(itens)} itens; falhas: {falhas}")
 
 
 if __name__ == "__main__":

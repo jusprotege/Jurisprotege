@@ -358,11 +358,6 @@ footer strong{color:var(--gdl)}
         <div style="display:flex;flex-direction:column;gap:.5rem;font-size:.78rem;color:var(--sl);line-height:1.7">
           <span>📡 Agência Senado Federal</span>
           <span>📡 Câmara dos Deputados</span>
-          <span>📡 Portal STJ</span>
-          <span>📡 Portal STF</span>
-          <span>📡 Consultor Jurídico (Conjur)</span>
-          <span>📡 JOTA</span>
-          <span>📡 Migalhas</span>
         </div>
       </div></div>
       <div class="widget"><div class="wgt-hdr"><span>🔥</span><span class="wgt-ttl">Temas em Destaque</span></div><div class="wgt-body"><div id="news-themes" style="font-size:.78rem;color:var(--sl);line-height:2">Aguardando notícias<span class="ldots"></span></div></div></div>
@@ -684,7 +679,20 @@ function toggleSrc(el,s){
 let newsCarregado=false;
 function _emBreve(id,msg){const c=document.getElementById(id);if(c)c.innerHTML='<div class="load-box" style="display:block;line-height:1.7">'+msg+'</div>';}
 const _FONTES='<br>Fontes oficiais: <a href="https://www.stj.jus.br/sites/portalp/Comunicacao/Noticias" target="_blank" rel="noopener">STJ</a> · <a href="https://noticias.stf.jus.br/" target="_blank" rel="noopener">STF</a> · <a href="https://www12.senado.leg.br/noticias" target="_blank" rel="noopener">Agência Senado</a> · <a href="https://www.camara.leg.br/noticias/" target="_blank" rel="noopener">Câmara</a>';
-function loadNews(){_emBreve('news-container','<strong>Coleta automática em implantação.</strong> As notícias serão exibidas somente com título, data e link da fonte original, coletados diariamente de portais oficiais e especializados. Nenhum conteúdo gerado por IA será apresentado como notícia.'+_FONTES);const n=document.getElementById('news-date');if(n)n.textContent='';}
+async function loadNews(){
+  const c=document.getElementById('news-container'),n=document.getElementById('news-date'),th=document.getElementById('news-themes');
+  try{
+    const r=await fetch('data/noticias.json?v='+Date.now());if(!r.ok)throw new Error(r.status);
+    const d=await r.json();const it=d.items||[];
+    if(!it.length){_emBreve('news-container','<strong>Nenhuma notícia coletada até o momento.</strong> A coleta diária ainda não localizou matérias sobre o tema nas fontes oficiais.'+_FONTES);return;}
+    const esc=t=>String(t).replace(/[&<>"]/g,m=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[m]));
+    const fd=iso=>iso?iso.split('-').reverse().join('/'):'';
+    window._newsData=it.map(x=>({titulo:x.titulo,resumo:'',fonte:x.fonte,data:fd(x.data)}));
+    c.innerHTML=it.map((x,k)=>'<div class="card" style="cursor:default"><div class="card-hdr"><span class="tbadge b-stj">'+esc(x.fonte)+'</span><div class="card-meta"><div class="card-title"><a href="'+esc(x.url)+'" target="_blank" rel="noopener" style="color:inherit;text-decoration:none">'+esc(x.titulo)+'</a></div><div class="card-info"><span>'+fd(x.data)+'</span><span><a href="'+esc(x.url)+'" target="_blank" rel="noopener">Ler na fonte oficial ↗</a></span></div></div></div></div>').join('');
+    if(n)n.textContent='atualizado em '+(d.atualizado||'—');
+    if(th)th.innerHTML='Fontes consultadas: '+(d.fontes||[]).map(esc).join(' · ')+'<br>'+it.length+' matéria(s) nos últimos 120 dias.'+(d.falhas&&d.falhas.length?'<br><em>Alguma fonte não respondeu na última coleta.</em>':'');
+  }catch(e){_emBreve('news-container','<strong>Notícias temporariamente indisponíveis.</strong> Não foi possível carregar a coleta diária.'+_FONTES);}
+}
 
 function openIgModalNews(i){
   const n=window._newsData?.[i];if(!n)return;
@@ -696,7 +704,36 @@ function openIgModalNews(i){
 // LEGISLAÇÃO
 // ═══════════════════════════════════════
 let legCarregado=false;
-function loadLeg(){_emBreve('leg-container','<strong>Acompanhamento legislativo em implantação.</strong> Os projetos serão listados a partir das APIs de dados abertos da Câmara e do Senado, com número, ementa, situação e link oficial.<br><a href="https://www.camara.leg.br/busca-portal/proposicoes/pesquisa-simplificada?ementa=viol%C3%AAncia+dom%C3%A9stica" target="_blank" rel="noopener">Buscar proposições na Câmara</a> · <a href="https://www25.senado.leg.br/web/atividade/materias" target="_blank" rel="noopener">Buscar matérias no Senado</a>');}
+const PLAN='https://www.planalto.gov.br/ccivil_03/_ato2004-2006/2006/lei/l11340.htm';
+const LEIS_ALT=[
+ ['Lei nº 15.383/2026','Monitoração eletrônica do agressor','Incluiu o art. 12-D e o inciso VIII e os §§ 6º a 9º do art. 22 (Vide Decreto nº 13.084/2026).'],
+ ['Lei nº 15.412/2026','Tutela específica e efeito executivo das medidas cíveis','Deu nova redação ao § 4º do art. 22 e incluiu o § 10 (medidas cíveis como título executivo judicial).'],
+ ['Lei nº 15.411/2026','Afastamento imediato do agressor','Deu nova redação ao caput do art. 12-C.'],
+ ['Lei nº 14.674/2023','Auxílio-aluguel','Incluiu o inciso VI do art. 23.'],
+ ['Lei nº 14.550/2023','Autonomia das medidas protetivas','Incluiu os §§ 4º a 6º do art. 19 (independência da tipificação penal, de ação ou de inquérito; vigência enquanto persistir o risco).'],
+ ['Lei nº 14.310/2022','Registro das medidas protetivas','Deu nova redação ao parágrafo único do art. 38-A (banco de dados do CNJ).'],
+ ['Lei nº 13.984/2020','Programas de recuperação e acompanhamento psicossocial','Incluiu os incisos VI e VII do art. 22.'],
+ ['Lei nº 13.894/2019','Encaminhamento à assistência judiciária','Deu nova redação ao inciso II do art. 18.'],
+ ['Lei nº 13.882/2019','Matrícula de dependentes','Incluiu o inciso V do art. 23.'],
+ ['Lei nº 13.880/2019','Armas de fogo','Incluiu o inciso VI-A do art. 12 e o inciso IV do art. 18.'],
+ ['Lei nº 13.836/2019','Vítima com deficiência','Incluiu o inciso IV do § 1º do art. 12.'],
+ ['Lei nº 13.827/2019','Afastamento por delegado ou policial; registro','Incluiu os arts. 12-C e 38-A.']];
+async function loadLeg(){
+  const c=document.getElementById('leg-container');if(!c)return;
+  const esc=t=>String(t).replace(/[&<>"]/g,m=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[m]));
+  let h='<div class="card" style="cursor:default"><div class="card-hdr"><span class="tbadge b-stj">Lei 11.340/2006</span><div class="card-meta"><div class="card-title">Lei Maria da Penha — texto consolidado</div><div class="card-info"><span><a href="'+PLAN+'" target="_blank" rel="noopener">Texto oficial no Planalto (com histórico das alterações) ↗</a></span></div></div></div></div>';
+  h+='<div class="sec-title" style="margin:1rem 0 .4rem">Alterações identificadas no texto consolidado</div><div style="font-size:.74rem;color:var(--sl);margin-bottom:.5rem">Lista extraída das notas do texto oficial; não exaustiva. Confira sempre a redação vigente no Planalto.</div>';
+  h+=LEIS_ALT.map(a=>'<div class="card" style="cursor:default"><div class="card-hdr"><span class="tbadge b-stj">'+esc(a[0])+'</span><div class="card-meta"><div class="card-title">'+esc(a[1])+'</div><div class="card-info"><span>'+esc(a[2])+'</span></div></div></div></div>').join('');
+  h+='<div class="sec-title" style="margin:1rem 0 .4rem">Proposições em tramitação na Câmara dos Deputados</div><div id="leg-props" class="load-box">Consultando a API de dados abertos da Câmara<span class="ldots"></span></div>';
+  c.innerHTML=h;
+  try{
+    const qs=['Lei Maria da Penha','violência doméstica','medidas protetivas de urgência'];
+    const rs=await Promise.all(qs.map(q=>fetch('https://dadosabertos.camara.leg.br/api/v2/proposicoes?keywords='+encodeURIComponent(q)+'&siglaTipo=PL&dataApresentacaoInicio='+(new Date().getFullYear()-1)+'-01-01&ordenarPor=id&ordem=DESC&itens=15',{headers:{accept:'application/json'}}).then(r=>{if(!r.ok)throw new Error(r.status);return r.json();})));
+    const m=new Map();rs.forEach(r=>r.dados.forEach(d=>m.set(d.id,d)));
+    const l=[...m.values()].sort((a,b)=>b.id-a.id).slice(0,20);
+    document.getElementById('leg-props').outerHTML=l.length?l.map(d=>'<div class="card" style="cursor:default"><div class="card-hdr"><span class="tbadge b-stj">'+esc(d.siglaTipo+' '+d.numero+'/'+d.ano)+'</span><div class="card-meta"><div class="card-title" style="font-size:.86rem;font-weight:500">'+esc(d.ementa)+'</div><div class="card-info"><span><a href="https://www.camara.leg.br/proposicoesWeb/fichadetramitacao?idProposicao='+d.id+'" target="_blank" rel="noopener">Ficha de tramitação ↗</a></span></div></div></div></div>').join('')+'<div style="font-size:.72rem;color:var(--sl);margin-top:.5rem">Fonte: API de Dados Abertos da Câmara dos Deputados, consulta em tempo real. A situação atual de cada proposição consta na ficha de tramitação.</div>':'<div class="load-box">Nenhuma proposição localizada.</div>';
+  }catch(e){const x=document.getElementById('leg-props');if(x)x.innerHTML='Não foi possível consultar a Câmara agora. <a href="https://www.camara.leg.br/busca-portal/proposicoes/pesquisa-simplificada?ementa=viol%C3%AAncia+dom%C3%A9stica" target="_blank" rel="noopener">Pesquisar diretamente no portal da Câmara ↗</a>';}
+}
 function openIgModalLeg(num,ementa){
   window._igContent={type:'leg',title:num,tese:ementa,ref:num,data:new Date().toLocaleDateString('pt-BR')};
   document.getElementById('ig-ov').classList.add('open');updatePrev();
