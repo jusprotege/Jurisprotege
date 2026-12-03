@@ -349,7 +349,7 @@ footer strong{color:var(--gdl)}
         <span class="src-tag" onclick="toggleSrc(this,'migalhas')">Migalhas</span>
       </div>
       <div class="sec-hdr">
-        <div class="sec-title">Notícias de Hoje — <span id="news-date" style="font-weight:400;font-style:italic;font-size:.82rem"></span></div>
+        <div class="sec-title">Notícias Recentes (6 meses) — <span id="news-date" style="font-weight:400;font-style:italic;font-size:.82rem"></span></div>
         <button class="btn-sm btn-ps" onclick="loadNews()" style="padding:.3rem .8rem">🔄 Atualizar</button>
       </div>
       <div id="news-container" class="cards-list"><div class="load-box"><span class="spin" style="border-top-color:var(--cr);border-color:var(--bd)"></span> Buscando notícias<span class="ldots"></span></div></div>
@@ -731,7 +731,7 @@ async function loadNews(){
     window._newsData=it.map(x=>({titulo:x.titulo,resumo:'',fonte:x.fonte,data:fd(x.data)}));
     c.innerHTML=it.map((x,k)=>'<div class="card" style="cursor:default"><div class="card-hdr"><span class="tbadge b-stj">'+esc(x.fonte)+'</span><div class="card-meta"><div class="card-title"><a href="'+esc(x.url)+'" target="_blank" rel="noopener" style="color:inherit;text-decoration:none">'+esc(x.titulo)+'</a></div><div class="card-info"><span>'+fd(x.data)+'</span><span><a href="'+esc(x.url)+'" target="_blank" rel="noopener">Ler na fonte oficial ↗</a></span></div></div></div></div>').join('');
     if(n)n.textContent='atualizado em '+(d.atualizado||'—');
-    if(th)th.innerHTML='Fontes consultadas: '+(d.fontes||[]).map(esc).join(' · ')+'<br>'+it.length+' matéria(s) nos últimos 120 dias.'+(d.falhas&&d.falhas.length?'<br><em>Alguma fonte não respondeu na última coleta.</em>':'');
+    if(th)th.innerHTML='Fontes consultadas: '+(d.fontes||[]).map(esc).join(' · ')+'<br>'+it.length+' matéria(s) nos últimos 6 meses.'+(d.falhas&&d.falhas.length?'<br><em>Alguma fonte não respondeu na última coleta.</em>':'');
   }catch(e){_emBreve('news-container','<strong>Notícias temporariamente indisponíveis.</strong> Não foi possível carregar a coleta diária.'+_FONTES);}
 }
 

@@ -16,8 +16,8 @@ from bs4 import BeautifulSoup
 
 UA = {"User-Agent": "JurisProtege/1.0 (+https://jurisprotege.netlify.app)"}
 TZ = timezone(timedelta(hours=-3))
-MAX_ITENS = 60
-JANELA_DIAS = 120
+MAX_ITENS = 400
+JANELA_DIAS = 183  # cerca de 6 meses
 PALAVRAS = [
     "violência doméstica", "violencia domestica", "maria da penha", "11.340",
     "feminicídio", "feminicidio", "medida protetiva", "medidas protetivas",
@@ -85,7 +85,23 @@ def coletar_stf():
 
 
 def coletar_cnj():
-    return feed_generico("https://www.cnj.jus.br/feed/", "CNJ")
+    """Busca no portal do CNJ (API do WordPress) todas as matérias da janela; filtra por título e resumo."""
+    desde = (datetime.now(TZ) - timedelta(days=JANELA_DIAS)).strftime("%Y-%m-%dT00:00:00")
+    itens = {}
+    for termo in ("violência contra a mulher", "violência doméstica", "feminicídio", "Maria da Penha", "medidas protetivas"):
+        pagina, total = 1, 1
+        while pagina <= min(total, 10):
+            r = requests.get("https://www.cnj.jus.br/wp-json/wp/v2/posts", headers=UA, timeout=30, params={
+                "search": termo, "after": desde, "per_page": 50, "page": pagina, "_fields": "date,link,title,excerpt"})
+            r.raise_for_status()
+            total = int(r.headers.get("X-WP-TotalPages", 1))
+            for p in r.json():
+                titulo = html.unescape(p["title"]["rendered"]).strip()
+                resumo = html.unescape(re.sub(r"<[^>]+>", " ", p.get("excerpt", {}).get("rendered", "")))
+                if relevante(titulo + " " + resumo):
+                    itens[p["link"]] = {"titulo": titulo, "url": p["link"], "fonte": "CNJ", "data": p["date"][:10]}
+            pagina += 1
+    return list(itens.values())
 
 
 def coletar_camara():
