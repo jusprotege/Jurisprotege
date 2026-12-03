@@ -203,6 +203,45 @@ footer{background:var(--ink);color:rgba(255,255,255,.42);padding:1.6rem;margin-t
 footer strong{color:var(--gdl)}
 @media(max-width:960px){.main{grid-template-columns:1fr}.sidebar{order:-1}.ig-modal{grid-template-columns:1fr}}
 @media(max-width:600px){.stats-inner{gap:.85rem}.stat-div{display:none}.srch-row{flex-direction:column}.srch-row select{border-left:none;border-top:1px solid #e0ddd8;padding:.6rem}nav{display:none}}
+
+/* PÁGINA INICIAL */
+.hero{text-align:left;padding:3rem 1.5rem 3.2rem;background:linear-gradient(125deg,#171329 0%,#2a1838 55%,#5a1426 100%)}
+.hero-grid{max-width:1270px;margin:0 auto;display:grid;grid-template-columns:1.15fr .85fr;gap:2.5rem;align-items:center;position:relative}
+.hero h1{font-size:clamp(2rem,4.2vw,3.3rem)}
+.hero p{margin:0 0 1.6rem;font-size:1rem;color:rgba(255,255,255,.78)}
+.hero .srch-box{margin:0;max-width:700px}.hero .srch-tags{justify-content:flex-start}
+.hero-art{width:100%;max-width:460px;justify-self:center;height:auto}
+.sos{background:var(--cr);color:#fff}
+.sos-in{max-width:1320px;margin:0 auto;padding:.7rem 1.5rem;display:flex;gap:1.4rem;flex-wrap:wrap;align-items:center;justify-content:center;font-size:.85rem}
+.sos a{color:#fff;text-decoration:none;border:1px solid rgba(255,255,255,.45);border-radius:20px;padding:.3rem .95rem}.sos a:hover,.sos a:focus-visible{background:#fff;color:var(--cr)}
+.destaques{max-width:1320px;margin:2rem auto 0;padding:0 1.5rem;display:grid;grid-template-columns:repeat(4,1fr);gap:1rem}
+.dq{background:#fff;border:1px solid var(--bd);border-top:3px solid var(--cr);border-radius:10px;padding:1.2rem;text-align:left;cursor:pointer;font-family:inherit;color:var(--ink);transition:transform .2s,box-shadow .2s}
+.dq:hover,.dq:focus-visible{transform:translateY(-3px);box-shadow:0 10px 24px var(--sh)}
+.dq svg{width:46px;height:46px;fill:none;stroke:var(--cr);stroke-width:2.2;stroke-linecap:round;stroke-linejoin:round;background:var(--crp);border-radius:50%;padding:9px}
+.dq strong{display:block;font-family:'Playfair Display',serif;font-size:1.02rem;margin:.7rem 0 .3rem}
+.dq span{display:block;font-size:.78rem;color:var(--sl);line-height:1.55}
+.formas{max-width:1320px;margin:2rem auto 0;padding:0 1.5rem}
+.formas h2{font-family:'Playfair Display',serif;font-size:1.35rem;margin-bottom:.25rem}
+.formas>p{font-size:.8rem;color:var(--sl);margin-bottom:.9rem}
+.fg{display:grid;grid-template-columns:repeat(3,1fr);gap:.8rem}
+.fv{background:linear-gradient(135deg,#2a1838,#4a1a3a);color:#fff;border-radius:10px;padding:1rem 1.1rem;border-left:4px solid var(--gd)}
+.fv b{font-family:'Playfair Display',serif;color:var(--gdl);display:block;margin-bottom:.25rem}.fv span{font-size:.78rem;line-height:1.55;color:rgba(255,255,255,.82)}
+@media(max-width:960px){.hero-grid{grid-template-columns:1fr}.hero-art{max-width:300px}.destaques,.fg{grid-template-columns:repeat(2,1fr)}}
+@media(max-width:600px){.destaques,.fg{grid-template-columns:1fr}}
+@media(prefers-reduced-motion:reduce){.dq{transition:none}}
+@media(max-width:600px){.hero h1 br{display:none}.srch-row button{padding:.8rem}.hero-art{max-width:220px}}
+
+/* DESTAQUE: REDE DE PROTEÇÃO */
+.hero{background:linear-gradient(120deg,#FBF8FF,#EEE3FA)}
+.hero::before{display:none}
+.hero h1{color:#24143A}.hero h1 span{color:#5B2C83}.hero p{color:#3F3157}
+.hero .hero-label{background:#fff;border-color:#B58AD9;color:#5B2C83}
+.hero .srch-box{border:0}.hero .srch-row{border:1px solid #CDB5E6;border-radius:8px;overflow:hidden}
+.hero .srch-row button{background:#5B2C83}
+.hero .tag{background:#fff;border-color:#CDB5E6;color:#5B2C83}.hero .tag:hover,.hero .tag:focus-visible{background:#5B2C83;color:#fff}
+.hero .nota{display:block;margin-top:1rem;font-size:.72rem;color:#5C4E73;position:relative}
+.hero-art{max-width:470px}
+.dq{border-top-color:#5B2C83}.dq svg{stroke:#5B2C83;background:#F0E7FA}
 </style>
 </head>
 <body>
@@ -241,10 +280,11 @@ footer strong{color:var(--gdl)}
 <!-- ══════════════════ JURISPRUDÊNCIA ══════════════════ -->
 <div class="tab-panel active" id="panel-juris">
   <section class="hero">
+    <div class="hero-grid">
     <div>
-      <div class="hero-label"><span class="dot"></span>Atualizado diariamente via IA · STJ & STF</div>
-      <h1>Jurisprudência em<br><span>Violência Doméstica</span></h1>
-      <p>Monitoramento contínuo das decisões dos Tribunais Superiores sobre a Lei Maria da Penha e proteção às vítimas.</p>
+      <div class="hero-label"><span class="dot"></span>Rede de proteção · Lei Maria da Penha</div>
+      <h1>Ninguém precisa <br><span>enfrentar isso sozinha</span></h1>
+      <p>Conheça os direitos, os canais de atendimento e a atuação do sistema de justiça contra a violência doméstica, com foco no Amapá.</p>
       <div class="srch-box">
         <div class="srch-row">
           <input type="text" id="hero-search" placeholder="Ex: medida protetiva, prisão preventiva, feminicídio…" onkeydown="if(event.key==='Enter')runSearch()">
@@ -260,9 +300,16 @@ footer strong{color:var(--gdl)}
           <span class="tag" onclick="setQ('violência psicológica crime autônomo')">Viol. Psicológica</span>
         </div>
       </div>
+      <span class="nota">Iniciativa informativa, sem caráter de canal oficial de órgão público. Em emergência, ligue 190.</span>
+    </div>
+    <svg class="hero-art" viewBox="40 20 400 420" role="img" aria-label="Rede de proteção: mulher ao centro, ligada à Justiça, Ministério Público, Defensoria, Polícia, Saúde e Assistência social"><circle cx="240" cy="230" r="150" fill="none" stroke="#7C52A8" stroke-width="2" stroke-dasharray="4 8"/><line x1="240" y1="230" x2="240" y2="80" stroke="#B58AD9" stroke-width="2"/><line x1="240" y1="230" x2="369" y2="155" stroke="#B58AD9" stroke-width="2"/><line x1="240" y1="230" x2="369" y2="305" stroke="#B58AD9" stroke-width="2"/><line x1="240" y1="230" x2="240" y2="380" stroke="#B58AD9" stroke-width="2"/><line x1="240" y1="230" x2="110" y2="305" stroke="#B58AD9" stroke-width="2"/><line x1="240" y1="230" x2="110" y2="155" stroke="#B58AD9" stroke-width="2"/><circle cx="240" cy="80" r="49" fill="#fff" stroke="#7C52A8" stroke-width="3"/><text x="240" y="85" text-anchor="middle" font-size="13.5" font-weight="700" fill="#3D2358">Justiça</text><circle cx="369" cy="155" r="49" fill="#fff" stroke="#7C52A8" stroke-width="3"/><text x="369" y="152" text-anchor="middle" font-size="13.5" font-weight="700" fill="#3D2358">Ministério</text><text x="369" y="169" text-anchor="middle" font-size="13.5" font-weight="700" fill="#3D2358">Público</text><circle cx="369" cy="305" r="49" fill="#fff" stroke="#7C52A8" stroke-width="3"/><text x="369" y="310" text-anchor="middle" font-size="13.5" font-weight="700" fill="#3D2358">Defensoria</text><circle cx="240" cy="380" r="49" fill="#fff" stroke="#7C52A8" stroke-width="3"/><text x="240" y="385" text-anchor="middle" font-size="13.5" font-weight="700" fill="#3D2358">Polícia</text><circle cx="110" cy="305" r="49" fill="#fff" stroke="#7C52A8" stroke-width="3"/><text x="110" y="310" text-anchor="middle" font-size="13.5" font-weight="700" fill="#3D2358">Saúde</text><circle cx="110" cy="155" r="49" fill="#fff" stroke="#7C52A8" stroke-width="3"/><text x="110" y="152" text-anchor="middle" font-size="13.5" font-weight="700" fill="#3D2358">Assistência</text><text x="110" y="169" text-anchor="middle" font-size="13.5" font-weight="700" fill="#3D2358">social</text><circle cx="240" cy="230" r="68" fill="#5B2C83"/><g text-anchor="middle" font-size="21" fill="#fff"><text x="240" y="225">Mulher</text><text x="240" y="251">protegida</text></g></svg>
     </div>
   </section>
-  <div class="stats-bar">
+  <div class="sos"><div class="sos-in"><strong>Em situação de violência?</strong><a href="tel:190">Emergência: ligue 190</a><a href="tel:180">Central de Atendimento à Mulher: 180</a></div></div>
+  <div class="destaques"><button class="dq" onclick="showTab('medidometro',null);window.scrollTo(0,0)"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 3l8 3v6c0 5-3.500 8-8 9-4.500-1-8-4-8-9V6z"/><path d="M8.500 12l2.500 2.500 4.500-5"/></svg><strong>Medidas protetivas</strong><span>Acompanhe no Medidômetro os processos em tramitação no TJAP.</span></button><button class="dq" onclick="showTab('legislacao',null);window.scrollTo(0,0)"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 4h11a3 3 0 013 3v13H8a3 3 0 01-3-3z"/><path d="M9 9h6M9 13h6"/></svg><strong>Legislação</strong><span>Lei n. 11.340/2006, alterações e projetos em tramitação.</span></button><button class="dq" onclick="showTab('cnj',null);window.scrollTo(0,0)"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M3 9l9-5 9 5M5 9v9M10 9v9M14 9v9M19 9v9M3 20h18"/></svg><strong>Ações do CNJ</strong><span>Políticas, programas e normas do Judiciário em ordem cronológica.</span></button><button class="dq" onclick="showTab('vitimas',null);window.scrollTo(0,0)"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 20S4 15 4 9a4 4 0 018-1 4 4 0 018 1c0 6-8 11-8 11z"/></svg><strong>Preciso de ajuda</strong><span>Canais de atendimento e orientação para mulheres em situação de violência.</span></button></div>
+  <section class="formas"><h2>Formas de violência doméstica e familiar</h2><p>Lei n. 11.340/2006, art. 7º, I a VI (o inciso VI foi incluído pela <a href="https://planalto.gov.br/ccivil_03/_ato2023-2026/2026/lei/l15384.htm" target="_blank" rel="noopener">Lei n. 15.384/2026</a>). Descrições resumidas; o rol não é exaustivo.</p>
+  <div class="fg"><div class="fv"><b>Violência física</b><span>Conduta que ofenda a integridade ou a saúde corporal.</span></div><div class="fv"><b>Violência psicológica</b><span>Dano emocional, controle, ameaça, humilhação, isolamento ou perseguição.</span></div><div class="fv"><b>Violência sexual</b><span>Constranger a presenciar, manter ou participar de relação sexual não desejada.</span></div><div class="fv"><b>Violência patrimonial</b><span>Reter, subtrair ou destruir bens, documentos, instrumentos de trabalho ou recursos.</span></div><div class="fv"><b>Violência moral</b><span>Calúnia, difamação ou injúria.</span></div><div class="fv"><b>Violência vicária</b><span>Violência contra filhos, parentes, dependentes ou rede de apoio para atingir a mulher.</span></div></div></section>
+  <div class="stats-bar" style="margin-top:2rem">
     <div class="stats-inner">
       <div><div class="stat-num">5</div><div class="stat-label">Precedentes verificados</div></div>
       <div class="stat-div"></div>
@@ -747,6 +794,7 @@ function openIgModalNews(i){
 let legCarregado=false;
 const PLAN='https://www.planalto.gov.br/ccivil_03/_ato2004-2006/2006/lei/l11340.htm';
 const LEIS_ALT=[
+ ['Lei nº 15.384/2026','Violência vicária','Incluiu o inciso VI do art. 7º.'],
  ['Lei nº 15.383/2026','Monitoração eletrônica do agressor','Incluiu o art. 12-D e o inciso VIII e os §§ 6º a 9º do art. 22 (Vide Decreto nº 13.084/2026).'],
  ['Lei nº 15.412/2026','Tutela específica e efeito executivo das medidas cíveis','Deu nova redação ao § 4º do art. 22 e incluiu o § 10 (medidas cíveis como título executivo judicial).'],
  ['Lei nº 15.411/2026','Afastamento imediato do agressor','Deu nova redação ao caput do art. 12-C.'],
