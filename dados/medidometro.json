@@ -1,8 +1,8 @@
 {
  "fonte": "BI/TJAP — Litigiosidade (PJe e Tucujuris)",
  "url": "https://www.tjap.jus.br/internet/BI/index.html?BI=litigiosidade",
- "atualizadoEm": "04/12/2026 04:06",
- "coletadoEm": "04/12/2026",
+ "atualizadoEm": "05/12/2026 04:06",
+ "coletadoEm": "05/12/2026",
  "ano": 2026,
  "classesPendentes": "1268, 12423, 15170, 15171 e 15309",
  "classesFluxo": "1268, 12423, 15170 e 15171",
@@ -11,9 +11,9 @@
    "m": "Jan",
    "novos": 375,
    "baixados": 229,
-   "pendentes": 1583,
+   "pendentes": 1582,
    "suspensos": 2269,
-   "tramite": 3852
+   "tramite": 3851
   },
   {
    "m": "Fev",
@@ -91,14 +91,14 @@
    "m": "Nov",
    "novos": 459,
    "baixados": 322,
-   "pendentes": 1796,
+   "pendentes": 1795,
    "suspensos": 1993,
-   "tramite": 3789
+   "tramite": 3788
   },
   {
    "m": "Dez",
-   "novos": 34,
-   "baixados": 37,
+   "novos": 68,
+   "baixados": 85,
    "pendentes": null,
    "parcial": true,
    "suspensos": null,
@@ -106,24 +106,24 @@
   }
  ],
  "totais": {
-  "novos": 4430,
-  "baixados": 4359,
-  "pendentes": 1796,
+  "novos": 4464,
+  "baixados": 4407,
+  "pendentes": 1795,
   "mesPendentes": "nov/2026",
   "suspensos": 1993,
-  "tramite": 3789
+  "tramite": 3788
  },
  "porClasse": [
   {
    "classe": "1268",
-   "novos": 4385,
-   "baixados": 4350,
-   "pendentes": 1751,
+   "novos": 4418,
+   "baixados": 4398,
+   "pendentes": 1750,
    "suspensos": 1977
   },
   {
    "classe": "15170",
-   "novos": 19,
+   "novos": 20,
    "baixados": 1,
    "pendentes": 20,
    "suspensos": null
@@ -154,23 +154,23 @@
   "novos": [
    [
     "Gabinete 01 da Central de Violência Doméstica",
-    1306
+    1317
    ],
    [
     "Gabinete 02 da Central de Violência Doméstica",
-    1297
+    1309
    ],
    [
     "Juizado Especial Criminal",
-    718
+    722
    ],
    [
     "Vara Única de Ferreira Gomes",
-    128
+    130
    ],
    [
     "Vara Única de Mazagão",
-    119
+    120
    ],
    [
     "2ª Vara da Comarca de Oiapoque",
@@ -182,21 +182,21 @@
    ],
    [
     "1ª Vara da Comarca de Oiapoque",
-    93
+    95
    ]
   ],
   "baixados": [
    [
     "Gabinete 02 da Central de Violência Doméstica",
-    1495
+    1515
    ],
    [
     "Gabinete 01 da Central de Violência Doméstica",
-    1389
+    1408
    ],
    [
     "Juizado Especial Criminal",
-    616
+    621
    ],
    [
     "Vara Única de Mazagão",
@@ -208,7 +208,7 @@
    ],
    [
     "2ª Vara da Comarca de Oiapoque",
-    89
+    90
    ],
    [
     "2ª Vara de Competência Geral, Infância e Juventude de Laranjal do Jari",
@@ -218,7 +218,7 @@
   "pendentes": [
    [
     "Gabinete 02 da Central de Violência Doméstica",
-    768
+    767
    ],
    [
     "Gabinete 01 da Central de Violência Doméstica",
