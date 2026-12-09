@@ -1,8 +1,8 @@
 {
  "fonte": "BI/TJAP — Litigiosidade (PJe e Tucujuris)",
  "url": "https://www.tjap.jus.br/internet/BI/index.html?BI=litigiosidade",
- "atualizadoEm": "06/12/2026 04:07",
- "coletadoEm": "06/12/2026",
+ "atualizadoEm": "09/12/2026 11:19",
+ "coletadoEm": "09/12/2026",
  "ano": 2026,
  "classesPendentes": "1268, 12423, 15170, 15171 e 15309",
  "classesFluxo": "1268, 12423, 15170 e 15171",
@@ -75,9 +75,9 @@
    "m": "Set",
    "novos": 452,
    "baixados": 509,
-   "pendentes": 1660,
+   "pendentes": 1661,
    "suspensos": 1808,
-   "tramite": 3468
+   "tramite": 3469
   },
   {
    "m": "Out",
@@ -97,8 +97,8 @@
   },
   {
    "m": "Dez",
-   "novos": 68,
-   "baixados": 85,
+   "novos": 117,
+   "baixados": 87,
    "pendentes": null,
    "parcial": true,
    "suspensos": null,
@@ -106,8 +106,8 @@
   }
  ],
  "totais": {
-  "novos": 4464,
-  "baixados": 4407,
+  "novos": 4513,
+  "baixados": 4409,
   "pendentes": 1795,
   "mesPendentes": "nov/2026",
   "suspensos": 1993,
@@ -116,8 +116,8 @@
  "porClasse": [
   {
    "classe": "1268",
-   "novos": 4418,
-   "baixados": 4398,
+   "novos": 4467,
+   "baixados": 4400,
    "pendentes": 1750,
    "suspensos": 1977
   },
@@ -154,15 +154,15 @@
   "novos": [
    [
     "Gabinete 01 da Central de Violência Doméstica",
-    1317
+    1333
    ],
    [
     "Gabinete 02 da Central de Violência Doméstica",
-    1309
+    1327
    ],
    [
     "Juizado Especial Criminal",
-    722
+    725
    ],
    [
     "Vara Única de Ferreira Gomes",
@@ -173,16 +173,16 @@
     120
    ],
    [
-    "2ª Vara da Comarca de Oiapoque",
-    117
+    "Vara Única de Porto Grande",
+    120
    ],
    [
-    "Vara Única de Porto Grande",
-    115
+    "2ª Vara da Comarca de Oiapoque",
+    118
    ],
    [
     "1ª Vara da Comarca de Oiapoque",
-    95
+    98
    ]
   ],
   "baixados": [
@@ -208,7 +208,7 @@
    ],
    [
     "2ª Vara da Comarca de Oiapoque",
-    90
+    91
    ],
    [
     "2ª Vara de Competência Geral, Infância e Juventude de Laranjal do Jari",
