@@ -1,8 +1,8 @@
 {
  "fonte": "BI/TJAP — Litigiosidade (PJe e Tucujuris)",
  "url": "https://www.tjap.jus.br/internet/BI/index.html?BI=litigiosidade",
- "atualizadoEm": "10/12/2026 06:07",
- "coletadoEm": "10/12/2026",
+ "atualizadoEm": "12/12/2026 06:08",
+ "coletadoEm": "13/12/2026",
  "ano": 2026,
  "classesPendentes": "1268, 12423, 15170, 15171 e 15309",
  "classesFluxo": "1268, 12423, 15170 e 15171",
@@ -89,7 +89,7 @@
   },
   {
    "m": "Nov",
-   "novos": 459,
+   "novos": 458,
    "baixados": 322,
    "pendentes": 1795,
    "suspensos": 1993,
@@ -97,8 +97,8 @@
   },
   {
    "m": "Dez",
-   "novos": 128,
-   "baixados": 123,
+   "novos": 140,
+   "baixados": 153,
    "pendentes": null,
    "parcial": true,
    "suspensos": null,
@@ -106,8 +106,8 @@
   }
  ],
  "totais": {
-  "novos": 4524,
-  "baixados": 4445,
+  "novos": 4535,
+  "baixados": 4475,
   "pendentes": 1795,
   "mesPendentes": "nov/2026",
   "suspensos": 1993,
@@ -116,17 +116,17 @@
  "porClasse": [
   {
    "classe": "1268",
-   "novos": 4478,
-   "baixados": 4436,
-   "pendentes": 1765,
-   "suspensos": 1964
+   "novos": 4488,
+   "baixados": 4466,
+   "pendentes": 1761,
+   "suspensos": 1947
   },
   {
    "classe": "15170",
-   "novos": 20,
+   "novos": 21,
    "baixados": 1,
    "pendentes": 22,
-   "suspensos": null
+   "suspensos": 1
   },
   {
    "classe": "15309",
@@ -154,19 +154,19 @@
   "novos": [
    [
     "Gabinete 01 da Central de Violência Doméstica",
-    1335
+    1340
    ],
    [
     "Gabinete 02 da Central de Violência Doméstica",
-    1331
+    1334
    ],
    [
     "Juizado Especial Criminal",
-    729
+    730
    ],
    [
     "Vara Única de Ferreira Gomes",
-    130
+    132
    ],
    [
     "Vara Única de Porto Grande",
@@ -192,11 +192,11 @@
    ],
    [
     "Gabinete 01 da Central de Violência Doméstica",
-    1414
+    1443
    ],
    [
     "Juizado Especial Criminal",
-    629
+    630
    ],
    [
     "Vara Única de Mazagão",
@@ -218,23 +218,23 @@
   "pendentes": [
    [
     "Gabinete 02 da Central de Violência Doméstica",
-    782
+    780
    ],
    [
     "Gabinete 01 da Central de Violência Doméstica",
-    364
+    361
    ],
    [
     "Juizado Especial Criminal",
-    297
+    296
    ],
    [
     "Vara Única de Ferreira Gomes",
-    71
+    70
    ],
    [
     "Vara Única de Calçoene",
-    44
+    45
    ],
    [
     "Vara Única de Tartarugalzinho",
@@ -248,15 +248,15 @@
   "suspensos": [
    [
     "Gabinete 02 da Central de Violência Doméstica",
-    562
+    565
    ],
    [
     "Gabinete 01 da Central de Violência Doméstica",
-    551
+    529
    ],
    [
     "Juizado Especial Criminal",
-    253
+    255
    ],
    [
     "Vara Única de Porto Grande",
@@ -264,5 +264,5 @@
    ]
   ]
  },
- "classesSuspensos": "1268, 12423 e 15171"
+ "classesSuspensos": "1268, 12423, 15170 e 15171"
 }
