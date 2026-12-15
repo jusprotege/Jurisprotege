@@ -1,8 +1,8 @@
 {
  "fonte": "BI/TJAP — Litigiosidade (PJe e Tucujuris)",
  "url": "https://www.tjap.jus.br/internet/BI/index.html?BI=litigiosidade",
- "atualizadoEm": "12/12/2026 06:08",
- "coletadoEm": "13/12/2026",
+ "atualizadoEm": "15/12/2026 06:17",
+ "coletadoEm": "15/12/2026",
  "ano": 2026,
  "classesPendentes": "1268, 12423, 15170, 15171 e 15309",
  "classesFluxo": "1268, 12423, 15170 e 15171",
@@ -11,9 +11,9 @@
    "m": "Jan",
    "novos": 375,
    "baixados": 229,
-   "pendentes": 1583,
+   "pendentes": 1582,
    "suspensos": 2269,
-   "tramite": 3852
+   "tramite": 3851
   },
   {
    "m": "Fev",
@@ -75,30 +75,30 @@
    "m": "Set",
    "novos": 452,
    "baixados": 509,
-   "pendentes": 1660,
+   "pendentes": 1661,
    "suspensos": 1808,
-   "tramite": 3468
+   "tramite": 3469
   },
   {
    "m": "Out",
-   "novos": 505,
+   "novos": 506,
    "baixados": 321,
-   "pendentes": 1660,
+   "pendentes": 1661,
    "suspensos": 1992,
-   "tramite": 3652
+   "tramite": 3653
   },
   {
    "m": "Nov",
    "novos": 458,
    "baixados": 322,
-   "pendentes": 1795,
+   "pendentes": 1796,
    "suspensos": 1993,
-   "tramite": 3788
+   "tramite": 3789
   },
   {
    "m": "Dez",
-   "novos": 140,
-   "baixados": 153,
+   "novos": 200,
+   "baixados": 201,
    "pendentes": null,
    "parcial": true,
    "suspensos": null,
@@ -106,26 +106,26 @@
   }
  ],
  "totais": {
-  "novos": 4535,
-  "baixados": 4475,
-  "pendentes": 1795,
+  "novos": 4596,
+  "baixados": 4523,
+  "pendentes": 1796,
   "mesPendentes": "nov/2026",
   "suspensos": 1993,
-  "tramite": 3788
+  "tramite": 3789
  },
  "porClasse": [
   {
    "classe": "1268",
-   "novos": 4488,
-   "baixados": 4466,
-   "pendentes": 1761,
-   "suspensos": 1947
+   "novos": 4546,
+   "baixados": 4513,
+   "pendentes": 1760,
+   "suspensos": 1959
   },
   {
    "classe": "15170",
-   "novos": 21,
-   "baixados": 1,
-   "pendentes": 22,
+   "novos": 24,
+   "baixados": 2,
+   "pendentes": 24,
    "suspensos": 1
   },
   {
@@ -154,49 +154,49 @@
   "novos": [
    [
     "Gabinete 01 da Central de Violência Doméstica",
-    1340
+    1354
    ],
    [
     "Gabinete 02 da Central de Violência Doméstica",
-    1334
+    1352
    ],
    [
     "Juizado Especial Criminal",
-    730
+    734
    ],
    [
     "Vara Única de Ferreira Gomes",
-    132
-   ],
-   [
-    "Vara Única de Porto Grande",
-    120
+    134
    ],
    [
     "Vara Única de Mazagão",
-    119
+    122
+   ],
+   [
+    "Vara Única de Porto Grande",
+    121
    ],
    [
     "2ª Vara da Comarca de Oiapoque",
-    118
+    119
    ],
    [
     "1ª Vara da Comarca de Oiapoque",
-    99
+    103
    ]
   ],
   "baixados": [
    [
     "Gabinete 02 da Central de Violência Doméstica",
-    1536
+    1553
    ],
    [
     "Gabinete 01 da Central de Violência Doméstica",
-    1443
+    1459
    ],
    [
     "Juizado Especial Criminal",
-    630
+    640
    ],
    [
     "Vara Única de Mazagão",
@@ -218,45 +218,45 @@
   "pendentes": [
    [
     "Gabinete 02 da Central de Violência Doméstica",
-    780
+    767
    ],
    [
     "Gabinete 01 da Central de Violência Doméstica",
-    361
+    370
    ],
    [
     "Juizado Especial Criminal",
-    296
+    291
    ],
    [
     "Vara Única de Ferreira Gomes",
-    70
+    71
    ],
    [
     "Vara Única de Calçoene",
-    45
+    43
    ],
    [
     "Vara Única de Tartarugalzinho",
-    38
+    39
    ],
    [
     "1ª Vara da Comarca de Oiapoque",
-    31
+    35
    ]
   ],
   "suspensos": [
    [
     "Gabinete 02 da Central de Violência Doméstica",
-    565
+    580
    ],
    [
     "Gabinete 01 da Central de Violência Doméstica",
-    529
+    518
    ],
    [
     "Juizado Especial Criminal",
-    255
+    254
    ],
    [
     "Vara Única de Porto Grande",
