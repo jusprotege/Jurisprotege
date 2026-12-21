@@ -1,8 +1,8 @@
 {
  "fonte": "BI/TJAP — Litigiosidade (PJe e Tucujuris)",
  "url": "https://www.tjap.jus.br/internet/BI/index.html?BI=litigiosidade",
- "atualizadoEm": "20/12/2026 11:48",
- "coletadoEm": "20/12/2026",
+ "atualizadoEm": "21/12/2026 07:30",
+ "coletadoEm": "21/12/2026",
  "ano": 2026,
  "classesPendentes": "1268, 12423, 15170, 15171 e 15309",
  "classesFluxo": "1268, 12423, 15170 e 15171",
@@ -97,8 +97,8 @@
   },
   {
    "m": "Dez",
-   "novos": 274,
-   "baixados": 248,
+   "novos": 288,
+   "baixados": 249,
    "pendentes": null,
    "parcial": true,
    "suspensos": null,
@@ -106,8 +106,8 @@
   }
  ],
  "totais": {
-  "novos": 4669,
-  "baixados": 4570,
+  "novos": 4683,
+  "baixados": 4571,
   "pendentes": 1794,
   "mesPendentes": "nov/2026",
   "suspensos": 1992,
@@ -116,10 +116,10 @@
  "porClasse": [
   {
    "classe": "1268",
-   "novos": 4617,
-   "baixados": 4560,
-   "pendentes": 1758,
-   "suspensos": 1983
+   "novos": 4631,
+   "baixados": 4561,
+   "pendentes": 1772,
+   "suspensos": 1982
   },
   {
    "classe": "15170",
@@ -154,15 +154,15 @@
   "novos": [
    [
     "Gabinete 01 da Central de Violência Doméstica",
-    1372
+    1376
    ],
    [
     "Gabinete 02 da Central de Violência Doméstica",
-    1368
+    1374
    ],
    [
     "Juizado Especial Criminal",
-    744
+    746
    ],
    [
     "Vara Única de Ferreira Gomes",
@@ -170,7 +170,7 @@
    ],
    [
     "Vara Única de Mazagão",
-    123
+    124
    ],
    [
     "Vara Única de Porto Grande",
@@ -218,19 +218,19 @@
   "pendentes": [
    [
     "Gabinete 02 da Central de Violência Doméstica",
-    748
+    754
    ],
    [
     "Gabinete 01 da Central de Violência Doméstica",
-    383
+    387
    ],
    [
     "Juizado Especial Criminal",
-    286
+    288
    ],
    [
     "Vara Única de Ferreira Gomes",
-    72
+    73
    ],
    [
     "Vara Única de Calçoene",
