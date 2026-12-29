@@ -1,8 +1,8 @@
 {
  "fonte": "BI/TJAP — Litigiosidade (PJe e Tucujuris)",
  "url": "https://www.tjap.jus.br/internet/BI/index.html?BI=litigiosidade",
- "atualizadoEm": "28/12/2026 07:10",
- "coletadoEm": "28/12/2026",
+ "atualizadoEm": "29/12/2026 07:07",
+ "coletadoEm": "29/12/2026",
  "ano": 2026,
  "classesPendentes": "1268, 12423, 15170, 15171 e 15309",
  "classesFluxo": "1268, 12423, 15170 e 15171",
@@ -97,7 +97,7 @@
   },
   {
    "m": "Dez",
-   "novos": 389,
+   "novos": 407,
    "baixados": 251,
    "pendentes": null,
    "parcial": true,
@@ -106,7 +106,7 @@
   }
  ],
  "totais": {
-  "novos": 4784,
+  "novos": 4802,
   "baixados": 4573,
   "pendentes": 1795,
   "mesPendentes": "nov/2026",
@@ -116,9 +116,9 @@
  "porClasse": [
   {
    "classe": "1268",
-   "novos": 4731,
+   "novos": 4749,
    "baixados": 4563,
-   "pendentes": 1871,
+   "pendentes": 1889,
    "suspensos": 1981
   },
   {
@@ -132,7 +132,7 @@
    "classe": "15309",
    "novos": null,
    "baixados": null,
-   "pendentes": 13,
+   "pendentes": 14,
    "suspensos": null
   },
   {
@@ -154,19 +154,19 @@
   "novos": [
    [
     "Gabinete 01 da Central de Violência Doméstica",
-    1410
+    1414
    ],
    [
     "Gabinete 02 da Central de Violência Doméstica",
-    1397
+    1399
    ],
    [
     "Juizado Especial Criminal",
-    762
+    767
    ],
    [
     "Vara Única de Ferreira Gomes",
-    139
+    141
    ],
    [
     "Vara Única de Mazagão",
@@ -218,19 +218,19 @@
   "pendentes": [
    [
     "Gabinete 02 da Central de Violência Doméstica",
-    778
+    780
    ],
    [
     "Gabinete 01 da Central de Violência Doméstica",
-    421
+    426
    ],
    [
     "Juizado Especial Criminal",
-    305
+    310
    ],
    [
     "Vara Única de Ferreira Gomes",
-    76
+    78
    ],
    [
     "Vara Única de Tartarugalzinho",
