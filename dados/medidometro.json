@@ -1,8 +1,8 @@
 {
  "fonte": "BI/TJAP — Litigiosidade (PJe e Tucujuris)",
  "url": "https://www.tjap.jus.br/internet/BI/index.html?BI=litigiosidade",
- "atualizadoEm": "30/12/2026 07:06",
- "coletadoEm": "30/12/2026",
+ "atualizadoEm": "31/12/2026 07:10",
+ "coletadoEm": "31/12/2026",
  "ano": 2026,
  "classesPendentes": "1268, 12423, 15170, 15171 e 15309",
  "classesFluxo": "1268, 12423, 15170 e 15171",
@@ -97,7 +97,7 @@
   },
   {
    "m": "Dez",
-   "novos": 431,
+   "novos": 439,
    "baixados": 251,
    "pendentes": null,
    "parcial": true,
@@ -106,7 +106,7 @@
   }
  ],
  "totais": {
-  "novos": 4826,
+  "novos": 4834,
   "baixados": 4573,
   "pendentes": 1796,
   "mesPendentes": "nov/2026",
@@ -116,9 +116,9 @@
  "porClasse": [
   {
    "classe": "1268",
-   "novos": 4773,
+   "novos": 4781,
    "baixados": 4563,
-   "pendentes": 1914,
+   "pendentes": 1922,
    "suspensos": 1981
   },
   {
@@ -154,11 +154,11 @@
   "novos": [
    [
     "Gabinete 01 da Central de Violência Doméstica",
-    1420
+    1423
    ],
    [
     "Gabinete 02 da Central de Violência Doméstica",
-    1408
+    1410
    ],
    [
     "Juizado Especial Criminal",
@@ -170,15 +170,15 @@
    ],
    [
     "Vara Única de Mazagão",
-    128
+    129
    ],
    [
     "Vara Única de Porto Grande",
-    126
+    127
    ],
    [
     "2ª Vara da Comarca de Oiapoque",
-    122
+    123
    ],
    [
     "1ª Vara da Comarca de Oiapoque",
@@ -218,11 +218,11 @@
   "pendentes": [
    [
     "Gabinete 02 da Central de Violência Doméstica",
-    790
+    792
    ],
    [
     "Gabinete 01 da Central de Violência Doméstica",
-    433
+    436
    ],
    [
     "Juizado Especial Criminal",
