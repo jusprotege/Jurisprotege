@@ -1,8 +1,8 @@
 {
  "fonte": "BI/TJAP — Litigiosidade (PJe e Tucujuris)",
  "url": "https://www.tjap.jus.br/internet/BI/index.html?BI=litigiosidade",
- "atualizadoEm": "31/12/2026 07:10",
- "coletadoEm": "31/12/2026",
+ "atualizadoEm": "02/01/2027 07:06",
+ "coletadoEm": "02/01/2027",
  "ano": 2026,
  "classesPendentes": "1268, 12423, 15170, 15171 e 15309",
  "classesFluxo": "1268, 12423, 15170 e 15171",
@@ -75,9 +75,9 @@
    "m": "Set",
    "novos": 452,
    "baixados": 509,
-   "pendentes": 1660,
+   "pendentes": 1661,
    "suspensos": 1807,
-   "tramite": 3467
+   "tramite": 3468
   },
   {
    "m": "Out",
@@ -91,34 +91,33 @@
    "m": "Nov",
    "novos": 457,
    "baixados": 322,
-   "pendentes": 1796,
+   "pendentes": 1795,
    "suspensos": 1992,
-   "tramite": 3788
+   "tramite": 3787
   },
   {
    "m": "Dez",
-   "novos": 439,
-   "baixados": 251,
-   "pendentes": null,
-   "parcial": true,
-   "suspensos": null,
-   "tramite": null
+   "novos": 461,
+   "baixados": 252,
+   "pendentes": 1997,
+   "suspensos": 1999,
+   "tramite": 3996
   }
  ],
  "totais": {
-  "novos": 4834,
-  "baixados": 4573,
-  "pendentes": 1796,
-  "mesPendentes": "nov/2026",
-  "suspensos": 1992,
-  "tramite": 3788
+  "novos": 4856,
+  "baixados": 4574,
+  "pendentes": 1997,
+  "suspensos": 1999,
+  "tramite": 3996,
+  "mesPendentes": "dez/2026"
  },
  "porClasse": [
   {
    "classe": "1268",
-   "novos": 4781,
-   "baixados": 4563,
-   "pendentes": 1922,
+   "novos": 4802,
+   "baixados": 4564,
+   "pendentes": 1941,
    "suspensos": 1981
   },
   {
@@ -137,9 +136,9 @@
   },
   {
    "classe": "12423",
-   "novos": 19,
+   "novos": 20,
    "baixados": 7,
-   "pendentes": 10,
+   "pendentes": 11,
    "suspensos": 11
   },
   {
@@ -154,11 +153,11 @@
   "novos": [
    [
     "Gabinete 01 da Central de Violência Doméstica",
-    1423
+    1431
    ],
    [
     "Gabinete 02 da Central de Violência Doméstica",
-    1410
+    1418
    ],
    [
     "Juizado Especial Criminal",
@@ -170,7 +169,7 @@
    ],
    [
     "Vara Única de Mazagão",
-    129
+    130
    ],
    [
     "Vara Única de Porto Grande",
@@ -178,11 +177,11 @@
    ],
    [
     "2ª Vara da Comarca de Oiapoque",
-    123
+    125
    ],
    [
     "1ª Vara da Comarca de Oiapoque",
-    108
+    109
    ]
   ],
   "baixados": [
@@ -212,17 +211,17 @@
    ],
    [
     "2ª Vara de Competência Geral, Infância e Juventude de Laranjal do Jari",
-    82
+    83
    ]
   ],
   "pendentes": [
    [
     "Gabinete 02 da Central de Violência Doméstica",
-    792
+    799
    ],
    [
     "Gabinete 01 da Central de Violência Doméstica",
-    436
+    444
    ],
    [
     "Juizado Especial Criminal",
@@ -234,7 +233,7 @@
    ],
    [
     "Vara Única de Tartarugalzinho",
-    49
+    50
    ],
    [
     "Vara Única de Calçoene",
